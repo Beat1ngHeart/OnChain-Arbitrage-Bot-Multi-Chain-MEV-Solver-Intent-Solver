@@ -1,0 +1,204 @@
+{
+  "discoveredAt": "2026-06-07T02:14:59.608Z",
+  "rpcUrl": "https://solana-mainnet.g.alchemy.com/v2/***",
+  "pools": [
+    {
+      "id": "83v8iPyZihDEjDdY8RdZddyZNyUtXngz69Lgo9Kt5d6d",
+      "dex": "orca_whirlpool",
+      "pairLabel": "SOL/USDC",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "baseDecimals": 9,
+      "quoteDecimals": 6,
+      "feeRateBps": 1,
+      "tickSpacing": 1
+    },
+    {
+      "id": "FpCMFDFGYotvufJ7HrFHsWEiiQCGbkLCtwHiDnh7o28Q",
+      "dex": "orca_whirlpool",
+      "pairLabel": "SOL/USDC",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "baseDecimals": 9,
+      "quoteDecimals": 6,
+      "feeRateBps": 2,
+      "tickSpacing": 2
+    },
+    {
+      "id": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+      "dex": "orca_whirlpool",
+      "pairLabel": "SOL/USDC",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "baseDecimals": 9,
+      "quoteDecimals": 6,
+      "feeRateBps": 4,
+      "tickSpacing": 4
+    },
+    {
+      "id": "7qbRF6YsyGuLUVs6Y1q64bdVrfe4ZcUUz1JRdoVNUJnm",
+      "dex": "orca_whirlpool",
+      "pairLabel": "SOL/USDC",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "baseDecimals": 9,
+      "quoteDecimals": 6,
+      "feeRateBps": 5,
+      "tickSpacing": 8
+    },
+    {
+      "id": "21gTfxAnhUDjJGZJDkTXctGFKT8TeiXx6pN1CEg9K1uW",
+      "dex": "orca_whirlpool",
+      "pairLabel": "SOL/USDC",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "baseDecimals": 9,
+      "quoteDecimals": 6,
+      "feeRateBps": 16,
+      "tickSpacing": 16
+    },
+    {
+      "id": "HJPjoWUrhoZzkNfRpHuieeFk9WcZWjwy6PBjZ81ngndJ",
+      "dex": "orca_whirlpool",
+      "pairLabel": "SOL/USDC",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "baseDecimals": 9,
+      "quoteDecimals": 6,
+      "feeRateBps": 30,
+      "tickSpacing": 64
+    },
+    {
+      "id": "DFVTutNYXD8z4T5cRdgpso1G3sZqQvMHWpW2N99E4DvE",
+      "dex": "orca_whirlpool",
+      "pairLabel": "SOL/USDC",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "baseDecimals": 9,
+      "quoteDecimals": 6,
+      "feeRateBps": 100,
+      "tickSpacing": 128
+    },
+    {
+      "id": "7xuPLn8Bun4ZGHeD95xYLnPKReKtSe7zfVRzRJWJZVZW",
+      "dex": "orca_whirlpool",
+      "pairLabel": "SOL/USDC",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "baseDecimals": 9,
+      "quoteDecimals": 6,
+      "feeRateBps": 200,
+      "tickSpacing": 256
+    },
+    {
+      "id": "HcoJqG325TTifs6jyWvRJ9ET4pDu12Xrt2EQKZGFmuKX",
+      "dex": "orca_whirlpool",
+      "pairLabel": "SOL/USDT",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "quoteMint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "baseDecimals": 9,
+      "quoteDecimals": 6,
+      "feeRateBps": 4,
+      "tickSpacing": 4
+    },
+    {
+      "id": "5zVKUoZcQkFCGcRHVHiyGAJRrZj1by67pW3dmvguFvwd",
+      "dex": "orca_whirlpool",
+      "pairLabel": "SOL/USDT",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "quoteMint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "baseDecimals": 9,
+      "quoteDecimals": 6,
+      "feeRateBps": 30,
+      "tickSpacing": 64
+    },
+    {
+      "id": "8r7y8jgFum6chfi9J4ukzrejW4GHExx9TDnmGQM6wPFv",
+      "dex": "orca_whirlpool",
+      "pairLabel": "SOL/USDT",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "quoteMint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "baseDecimals": 9,
+      "quoteDecimals": 6,
+      "feeRateBps": 100,
+      "tickSpacing": 128
+    },
+    {
+      "id": "4fuUiYxTQ6QCrdSq9ouBYcTM7bqSwYTSyLueGZLTy4T4",
+      "dex": "orca_whirlpool",
+      "pairLabel": "USDC/USDT",
+      "baseMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteMint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "baseDecimals": 6,
+      "quoteDecimals": 6,
+      "feeRateBps": 1,
+      "tickSpacing": 1
+    },
+    {
+      "id": "ELqXddRqcnRJXQnqZdPwBXEEBpQ6SEbCQrBe12wpHBU",
+      "dex": "orca_whirlpool",
+      "pairLabel": "USDC/USDT",
+      "baseMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteMint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "baseDecimals": 6,
+      "quoteDecimals": 6,
+      "feeRateBps": 4,
+      "tickSpacing": 4
+    },
+    {
+      "id": "6apMj56v2L2YcKojA56o2yXD4LZv7jG7WnhCpyim15AV",
+      "dex": "orca_whirlpool",
+      "pairLabel": "USDC/USDT",
+      "baseMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteMint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "baseDecimals": 6,
+      "quoteDecimals": 6,
+      "feeRateBps": 20,
+      "tickSpacing": 64
+    },
+    {
+      "id": "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+      "dex": "orca_whirlpool",
+      "pairLabel": "SOL/BONK",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "quoteMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "baseDecimals": 9,
+      "quoteDecimals": 5,
+      "feeRateBps": 30,
+      "tickSpacing": 64
+    },
+    {
+      "id": "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+      "dex": "orca_whirlpool",
+      "pairLabel": "SOL/BONK",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "quoteMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "baseDecimals": 9,
+      "quoteDecimals": 5,
+      "feeRateBps": 100,
+      "tickSpacing": 128
+    },
+    {
+      "id": "A6cVoMU1Z7oRi9R774QarVxHUmHPQkxQfYVFGNQuAx2b",
+      "dex": "orca_whirlpool",
+      "pairLabel": "SOL/WIF",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "quoteMint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "baseDecimals": 9,
+      "quoteDecimals": 6,
+      "feeRateBps": 30,
+      "tickSpacing": 64
+    },
+    {
+      "id": "6qgyDW4fHvpTAmfNZvPAuETEbVwRKFVAuuHfNzvEmPkY",
+      "dex": "orca_whirlpool",
+      "pairLabel": "SOL/WIF",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "quoteMint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "baseDecimals": 9,
+      "quoteDecimals": 6,
+      "feeRateBps": 100,
+      "tickSpacing": 128
+    }
+  ]
+}
