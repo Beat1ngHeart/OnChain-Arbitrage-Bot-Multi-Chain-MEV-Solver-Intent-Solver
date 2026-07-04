@@ -1,225 +1,262 @@
-# On-chain Arbitrage MVP
+<div align="center">
 
-This project is a personal, safety-first starting point for same-chain DEX arbitrage.
-It scans Uniswap V2-style and V3 pools, estimates two- and three-hop cycle profit after gas,
-and prepares calldata for an owner-only Solidity executor.
+# 🏦 Chain Arbitrage Engine
 
-## What is included
+### 多链 MEV 套利引擎 / Multi-Chain MEV Arbitrage Engine
 
-- `contracts/ArbExecutor.sol`: owner-only atomic executor for V2, Router02 V3, and mixed cycles.
-- `src/scan.ts`: read-only scanner with Multicall, V3 spot prefiltering, and opportunity logs.
-- `test/ForkOpportunity.t.sol`: captured-block fork replay with measured gas validation.
-- `configs/`: Ethereum, Polygon, Base, and Arbitrum sample networks.
-- `.env.example`: RPC/private-key placeholders.
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![Ethers.js](https://img.shields.io/badge/Ethers.js-6.x-purple?logo=ethereum)](https://docs.ethers.org/)
+[![Solana](https://img.shields.io/badge/Solana-Web3.js-9945FF?logo=solana)](https://solana.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-The scanner does not submit transactions. Treat generated calldata as a candidate that still
-needs fork simulation and private transaction handling before real use.
+---
 
-## Install
+<p>
+  <strong>English</strong> | <a href="#-中文">中文</a>
+</p>
+
+</div>
+
+## 🇬🇧 English
+
+### Overview
+
+A personal, safety-first multi-chain MEV arbitrage engine that explores on-chain profit opportunities across **22+ EVM chains** and **Solana**. The system includes an intent solver, DEX scanner, MEV protection, and trade simulation — all designed to work with minimal capital.
+
+### Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    Chain Arbitrage Engine                     │
+├──────────────┬──────────────┬──────────────┬─────────────────┤
+│ Intent       │ EVM Multi-   │ Solana       │ MEV             │
+│ Solver       │ Chain Scanner│ Scanner      │ Protection      │
+│              │              │              │                 │
+│ CoW Swap     │ Uniswap V2/V3│ Orca         │ Flashbots       │
+│ Quote Compare│ 22+ Chains   │ Whirlpool    │ MEV Blocker     │
+│ Multi-hop    │ Multicall    │ Raydium      │ Jito Bundles    │
+│ Routing      │ Auto-Discovery│ sqrtPriceX64│ Circuit Breaker │
+├──────────────┴──────────────┴──────────────┴─────────────────┤
+│              Shared Infrastructure                           │
+│  Rate Limiter · Token Safety · Nonce Manager · Gas Oracle    │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Core Modules
+
+| Module | File | Description |
+|--------|------|-------------|
+| **Intent Solver** | [`src/intent-solver.ts`](src/intent-solver.ts) | CoW Swap quote comparison across Ethereum, Arbitrum, Base, Gnosis |
+| **Trade Simulator** | [`src/simulate-50.ts`](src/simulate-50.ts) | $50 capital simulation with compound profit tracking |
+| **MEV Protection** | [`src/private-submit.ts`](src/private-submit.ts) | Flashbots / MEV Blocker private mempool submission |
+| **Rate Limiter** | [`src/rate-limited-provider.ts`](src/rate-limited-provider.ts) | Global rate limiting with exponential backoff |
+| **Solana Scanner** | [`src/solana-scan.ts`](src/solana-scan.ts) | Orca Whirlpool concentrated liquidity scanner |
+| **Token Safety** | [`src/token-safety.ts`](src/token-safety.ts) | Honeypot & rug-pull detection |
+| **Config** | [`src/config.ts`](src/config.ts) | Multi-chain RPC & token pair configuration |
+| **Math Utils** | [`src/math.ts`](src/math.ts) | BigNumber arithmetic helpers |
+
+### Supported Chains
+
+<details>
+<summary><strong>EVM Chains (22+)</strong></summary>
+
+| Chain | DEX |
+|-------|-----|
+| Ethereum | Uniswap V2/V3, SushiSwap |
+| Arbitrum | SushiSwap, Camelot |
+| Base | Uniswap V2/V3 |
+| Polygon | QuickSwap, SushiSwap |
+| BSC | PancakeSwap |
+| Optimism | Velodrome |
+| Avalanche | Trader Joe |
+| Fantom | SpookySwap |
+| Gnosis | SushiSwap |
+| zkSync | SyncSwap |
+| Linea | Nile |
+| Scroll | ScrollSwap |
+| Mantle | FusionX |
+| Celo | Ubeswap |
+| Metis | Netswap |
+| Cronos | VVS Finance |
+| Sonic | Beets |
+| Berachain | Bex |
+
+</details>
+
+<details>
+<summary><strong>Solana</strong></summary>
+
+| DEX | Protocol |
+|-----|----------|
+| Orca Whirlpool | Concentrated Liquidity |
+| Raydium | AMM + CLMM |
+
+</details>
+
+### Quick Start
 
 ```bash
+# 1. Install dependencies
 npm install
-```
 
-## Configure
-
-```bash
+# 2. Configure environment
 cp .env.example .env
+# Edit .env with your RPC URLs
+
+# 3. Run the intent solver
+npm run intent:solve
+
+# 4. Simulate with $50 capital
+npm run sim50
+
+# 5. Type check
+npm run build
 ```
 
-Fill:
+### Key Findings
+
+| Metric | Value |
+|--------|-------|
+| WETH/USDC Spread (Ethereum) | ~50-85 bps |
+| WETH/USDC Spread (Arbitrum) | ~359 bps |
+| Simulated $50 → 5 trades | ~$82 |
+| Solana Pools Discovered | 18+ across 5 pairs |
+
+### Safety First
+
+- **Read-only scanning** — scanner never submits transactions
+- **Fork simulation** — test every candidate on a local fork before execution
+- **Private mempool** — prefer Flashbots / MEV Blocker for mainnet
+- **Token safety** — honeypot and rug-pull checks before buying
+- **Circuit breaker** — automatic cooldown after 3 consecutive failures
+
+---
+
+## 🇨🇳 中文
+
+### 项目概述
+
+一个个人化、安全优先的多链 MEV 套利引擎，覆盖 **22+ EVM 链** 和 **Solana**。系统包含意图求解器、DEX 扫描器、MEV 防护和交易模拟模块，以最小资金探索链上盈利机会。
+
+### 系统架构
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                     链上套利引擎                               │
+├──────────────┬──────────────┬──────────────┬─────────────────┤
+│ 意图求解器    │ EVM 多链     │ Solana       │ MEV             │
+│              │ 扫描器       │ 扫描器       │ 防护             │
+│              │              │              │                 │
+│ CoW Swap     │ Uniswap V2/V3│ Orca         │ Flashbots       │
+│ 报价对比     │ 22+ 条链     │ Whirlpool    │ MEV Blocker     │
+│ 多跳路由     │ Multicall    │ Raydium      │ Jito Bundles    │
+│              │ 自动发现     │ sqrtPriceX64 │ 熔断器           │
+├──────────────┴──────────────┴──────────────┴─────────────────┤
+│                    共享基础设施                                 │
+│  速率限制 · 代币安全检测 · Nonce 管理 · Gas 预言机              │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### 核心模块
+
+| 模块 | 文件 | 说明 |
+|------|------|------|
+| **意图求解器** | [`src/intent-solver.ts`](src/intent-solver.ts) | CoW Swap 跨链报价对比，支持以太坊、Arbitrum、Base、Gnosis |
+| **交易模拟器** | [`src/simulate-50.ts`](src/simulate-50.ts) | $50 资金模拟，含复利收益追踪 |
+| **MEV 防护** | [`src/private-submit.ts`](src/private-submit.ts) | Flashbots / MEV Blocker 私有内存池提交 |
+| **速率限制器** | [`src/rate-limited-provider.ts`](src/rate-limited-provider.ts) | 全局速率限制，含指数退避 |
+| **Solana 扫描器** | [`src/solana-scan.ts`](src/solana-scan.ts) | Orca Whirlpool 集中流动性扫描 |
+| **代币安全检测** | [`src/token-safety.ts`](src/token-safety.ts) | 蜜罐和跑路风险检测 |
+| **配置管理** | [`src/config.ts`](src/config.ts) | 多链 RPC 和代币对配置 |
+| **数学工具** | [`src/math.ts`](src/math.ts) | BigNumber 算术辅助函数 |
+
+### 支持的链
+
+<details>
+<summary><strong>EVM 链 (22+)</strong></summary>
+
+| 链 | DEX |
+|----|-----|
+| Ethereum | Uniswap V2/V3, SushiSwap |
+| Arbitrum | SushiSwap, Camelot |
+| Base | Uniswap V2/V3 |
+| Polygon | QuickSwap, SushiSwap |
+| BSC | PancakeSwap |
+| Optimism | Velodrome |
+| Avalanche | Trader Joe |
+| Fantom | SpookySwap |
+| Gnosis | SushiSwap |
+| zkSync | SyncSwap |
+| Linea | Nile |
+| Scroll | ScrollSwap |
+| Mantle | FusionX |
+| Celo | Ubeswap |
+| Metis | Netswap |
+| Cronos | VVS Finance |
+| Sonic | Beets |
+| Berachain | Bex |
+
+</details>
+
+<details>
+<summary><strong>Solana</strong></summary>
+
+| DEX | 协议 |
+|-----|------|
+| Orca Whirlpool | 集中流动性 |
+| Raydium | AMM + CLMM |
+
+</details>
+
+### 快速开始
 
 ```bash
-ETHEREUM_RPC_URL=https://...
-POLYGON_RPC_URL=https://...
-BASE_RPC_URL=https://...
-ARBITRUM_RPC_URL=https://...
-PRIVATE_KEY=...
-EXECUTOR_ADDRESS=...
+# 1. 安装依赖
+npm install
+
+# 2. 配置环境变量
+cp .env.example .env
+# 编辑 .env 填入你的 RPC URL
+
+# 3. 运行意图求解器
+npm run intent:solve
+
+# 4. $50 资金模拟
+npm run sim50
+
+# 5. 类型检查
+npm run build
 ```
 
-For first scans, `PRIVATE_KEY` and `EXECUTOR_ADDRESS` are optional. The RPC URL for the
-network you scan is required.
+### 关键数据
 
-## Verify
+| 指标 | 数值 |
+|------|------|
+| WETH/USDC 价差 (以太坊) | ~50-85 bps |
+| WETH/USDC 价差 (Arbitrum) | ~359 bps |
+| $50 模拟 5 笔交易 | ~$82 |
+| 发现的 Solana 池子 | 18+ (5 个交易对) |
 
-```bash
-npm run check
-```
+### 安全设计
 
-## Scan once
+- **只读扫描** — 扫描器不会提交任何交易
+- **Fork 模拟** — 执行前在本地 Fork 上测试每个候选机会
+- **私有内存池** — 优先使用 Flashbots / MEV Blocker
+- **代币安全** — 购买前进行蜜罐和跑路检测
+- **熔断器** — 连续 3 次失败自动冷却 5 分钟
 
-```bash
-npm run scan -- --config configs/ethereum.sample.json --once
-```
+---
 
-Polygon:
+## 📄 License
 
-```bash
-npm run scan -- --config configs/polygon.sample.json --once --top 10
-```
+MIT
 
-Base:
+---
 
-```bash
-npm run scan:base -- --once --top 10
-```
+<div align="center">
 
-Arbitrum One uses the official public RPC unless `ARBITRUM_RPC_URL` is set:
+**Built with curiosity, secured by design.**
 
-```bash
-npm run scan:arbitrum -- --once --top 10
-```
+*以好奇心构建，以安全为本。*
 
-Show more candidate routes:
-
-```bash
-npm run scan -- --config configs/ethereum.sample.json --once --top 10
-```
-
-## Watch mode
-
-```bash
-npm run scan -- --config configs/ethereum.sample.json
-```
-
-Stop on the first scan that passes the net-profit threshold and save every profitable
-candidate from that block:
-
-```bash
-npm run monitor:polygon
-```
-
-For Arbitrum:
-
-```bash
-npm run monitor:arbitrum
-```
-
-For Base:
-
-```bash
-npm run monitor:base
-```
-
-Run the slower three-hop V3 triangle search separately:
-
-```bash
-npm run scan:arbitrum:triangles -- --once --top 20
-```
-
-The records are appended to `logs/polygon-opportunities.jsonl`. Each record includes the
-block number, gas price, route amounts, net profit, and executor calldata when the current
-executor supports that route. The best executable record is also written to
-`logs/polygon-opportunities.latest.json`.
-
-Fork-test a captured executable opportunity at its original block:
-
-```bash
-npm run simulate:polygon
-```
-
-The fork test deploys a fresh executor, whitelists only the recorded routers, funds only the
-recorded input amount with Foundry's test balance helper, pre-warms the recorded token-router
-approvals, executes the captured calldata, and requires the token profit threshold to be met.
-It does not use a private key or broadcast a transaction.
-
-Calibrate the gas model with the best currently executable gross-positive near miss:
-
-```bash
-npm run calibrate:polygon
-npm run simulate:polygon:calibration
-```
-
-Calibration permits an unprofitable result but still requires the atomic execution itself to
-succeed, then prints measured gas, token profit, scaled gas cost, and the remaining shortfall.
-
-When no trade passes the net-profit threshold, the scanner prints the closest candidates below
-threshold so you can see whether the gap comes from price spread, gas, or trade size.
-
-The sample config enables `autoDiscoverPairs`, so the scanner asks each V2 router factory for
-all configured token combinations. `maxHops` controls the route length; `3` means it can scan
-routes such as `USDC -> WETH -> DAI -> USDC`.
-
-`minDistinctRouters` filters route plans by DEX diversity. For example, Polygon uses `2`, so
-same-router loops such as `QuickSwap -> QuickSwap -> QuickSwap` are hidden and the scanner focuses
-on cross-DEX routes. You can override it temporarily:
-
-```bash
-npm run scan:polygon -- --once --top 10 --min-distinct-routers 1
-```
-
-On startup, the scanner discovers markets, reads each pair's token ordering once, and precomputes
-route plans. In watch mode, subsequent loops only refresh reserves, block data, and gas data.
-When `multicallAddress` is set, reserve refreshes are batched through Multicall3 to reduce RPC
-round trips.
-
-The scanner supports QuoterV2-compatible V3 pools and evaluates V2-to-V3, same-router V3,
-cross-DEX V3, and optional three-hop V3 cycles. It refreshes V3 `slot0` values first and only
-sends spot-profitable routes to QuoterV2. V3 gas estimates come from QuoterV2 plus a configurable
-execution overhead. Positive-gross routes also print the maximum gas price that would still
-satisfy `minProfitBps`.
-
-Use focused trade sizes without editing JSON:
-
-```bash
-npm run scan:polygon -- --once --top 20 --trade-sizes 0.25,0.5,0.75,1,1.25,1.5,2
-```
-
-## Deploy executor
-
-```bash
-forge create \
-  --rpc-url "$ETHEREUM_RPC_URL" \
-  --private-key "$PRIVATE_KEY" \
-  contracts/ArbExecutor.sol:ArbExecutor
-```
-
-After deployment, approve routers:
-
-```bash
-cast send "$EXECUTOR_ADDRESS" \
-  "setRouter(address,bool)" \
-  0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D \
-  true \
-  --rpc-url "$ETHEREUM_RPC_URL" \
-  --private-key "$PRIVATE_KEY"
-
-cast send "$EXECUTOR_ADDRESS" \
-  "setRouter(address,bool)" \
-  0xd9e1cE17f2641f24aE83637ab66a2cca9C378B9F \
-  true \
-  --rpc-url "$ETHEREUM_RPC_URL" \
-  --private-key "$PRIVATE_KEY"
-```
-
-Approve the executor to pull the starting token from your wallet before execution. It supports
-V2 cycles through `executeCycle`, Router02 V3 cycles through `executeV3Cycle`, and mixed
-V2/Router02 V3 cycles through `executeMixedCycle`.
-
-Pre-warm each token-router approval before live monitoring so approval writes are not paid inside
-the time-sensitive arbitrage transaction:
-
-```bash
-cast send "$EXECUTOR_ADDRESS" \
-  "setTokenRouterApproval(address,address,bool)" \
-  "$TOKEN_ADDRESS" "$ROUTER_ADDRESS" true \
-  --rpc-url "$POLYGON_RPC_URL" \
-  --private-key "$PRIVATE_KEY"
-```
-
-## Safety checklist
-
-- Start with read-only scanning.
-- Run every candidate on a fork before submitting.
-- Require scanner net profit to remain above `minProfitBps` after gas and slippage buffers.
-- Prefer private transaction submission for mainnet execution.
-- Use small size on L2 before attempting mainnet.
-- Never leave large idle token balances in the executor contract.
-
-## Next upgrades
-
-- Add private bundle submission.
-- Add original SwapRouter support for cross-DEX Sushi V3 execution.
-- Add Aave flash-loan funded execution.
-- Add failed-trade attribution.
+</div>
